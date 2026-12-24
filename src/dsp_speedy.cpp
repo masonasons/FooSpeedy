@@ -178,19 +178,19 @@ public:
             if (total_read >= max_samples) break;
         }
 
-        if (total_read > 0) {
-            // Convert short output back to audio_sample for foobar2000
-            m_audio_output.resize(total_read * channels);
-            for (int i = 0; i < total_read * static_cast<int>(channels); i++) {
-                m_audio_output[i] = static_cast<audio_sample>(m_output_buffer[i]) / 32767.0;
-            }
-            chunk->set_data(m_audio_output.data(), total_read, channels, sample_rate, channel_config);
-        } else {
-            // No output available yet - output silence
-            m_audio_output.resize(sample_count * channels);
-            std::fill(m_audio_output.begin(), m_audio_output.end(), static_cast<audio_sample>(0));
-            chunk->set_data(m_audio_output.data(), sample_count, channels, sample_rate, channel_config);
+        if (total_read == 0) {
+            // Sonic is still buffering, which is normal at any point in the
+            // stream when input chunks are small. Drop this chunk and wait for
+            // more input; emitting silence here would cause audible dropouts.
+            return false;
         }
+
+        // Convert short output back to audio_sample for foobar2000
+        m_audio_output.resize(total_read * channels);
+        for (int i = 0; i < total_read * static_cast<int>(channels); i++) {
+            m_audio_output[i] = static_cast<audio_sample>(m_output_buffer[i]) / 32767.0;
+        }
+        chunk->set_data(m_audio_output.data(), total_read, channels, sample_rate, channel_config);
 
         return true;
     }
