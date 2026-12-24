@@ -135,7 +135,7 @@ public:
 
         // Check if format changed
         if (sample_rate != m_sample_rate || channels != m_channels || channel_config != m_channel_config) {
-            cleanup_stream();
+            drain(); // Output what's left of the old format first
             if (!init_stream(sample_rate, channels)) {
                 return true; // Pass through on error
             }
@@ -164,6 +164,7 @@ public:
         if (!sonicWriteShortToStream(m_stream, m_input_buffer.data(), static_cast<int>(sample_count))) {
             return true; // Pass through on error
         }
+        m_samples_written += sample_count;
 
         // Read all available processed samples
         int max_samples = static_cast<int>(sample_count * 4); // Allow for slowdown
@@ -196,7 +197,7 @@ public:
     }
 
     void on_endofplayback(abort_callback& abort) override {
-        flush_remaining();
+        drain();
     }
 
     void on_endoftrack(abort_callback& abort) override {
@@ -237,6 +238,7 @@ private:
     unsigned m_sample_rate;
     unsigned m_channels;
     unsigned m_channel_config;
+    t_uint64 m_samples_written = 0;
 
     std::vector<short> m_input_buffer;
     std::vector<short> m_output_buffer;
@@ -247,6 +249,7 @@ private:
         if (!m_stream) {
             return false;
         }
+        m_samples_written = 0;
 
         // Apply settings
         // sonicSetSpeed and sonicSetRate are wrapped by sonic2.h (call internal sonic)
@@ -271,16 +274,37 @@ private:
         }
     }
 
-    void flush_remaining() {
-        if (m_stream) {
-            sonicFlushStream(m_stream);
-            // Read any remaining samples
-            m_output_buffer.resize(4096 * m_channels);
-            int samples_read;
-            do {
-                samples_read = sonicReadShortFromStream(m_stream, m_output_buffer.data(), 4096);
-            } while (samples_read > 0);
+    // Output everything still buffered, then discard the stream so the next
+    // chunk starts fresh. May only be called where insert_chunk() is allowed.
+    void drain() {
+        if (!m_stream) return;
+
+        // Speedy only flushes whole frames, so pad the last partial one with
+        // silence (under 10ms). The frame size is 0 when Speedy isn't in use.
+        const int frame_size = getSonicBufferSize(m_stream);
+        if (frame_size > 0) {
+            const int partial = static_cast<int>(m_samples_written % frame_size);
+            if (partial > 0) {
+                m_input_buffer.assign((frame_size - partial) * m_channels, 0);
+                sonicWriteShortToStream(m_stream, m_input_buffer.data(), frame_size - partial);
+            }
         }
+
+        sonicFlushStream(m_stream);
+
+        const int block_size = 4096;
+        m_output_buffer.resize(block_size * m_channels);
+        int samples_read;
+        while ((samples_read = sonicReadShortFromStream(m_stream, m_output_buffer.data(), block_size)) > 0) {
+            const t_size value_count = static_cast<t_size>(samples_read) * m_channels;
+            m_audio_output.resize(value_count);
+            for (t_size i = 0; i < value_count; i++) {
+                m_audio_output[i] = static_cast<audio_sample>(m_output_buffer[i]) / 32767.0;
+            }
+            insert_chunk(value_count)->set_data(m_audio_output.data(), samples_read, m_channels, m_sample_rate, m_channel_config);
+        }
+
+        flush();
     }
 };
 
