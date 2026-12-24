@@ -100,7 +100,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)lib\foobar2000_SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\helpers;$(ProjectDir)lib\foobar2000_SDK\foobar2000\ATLHelpers;$(ProjectDir)lib\foobar2000_SDK\libPPUI;$(ProjectDir)lib\foobar2000_SDK\pfc;$(ProjectDir)lib\sonic_repo;$(ProjectDir)lib\speedy_repo;$(ProjectDir)lib\kissfft;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -120,7 +120,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)lib\foobar2000_SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\helpers;$(ProjectDir)lib\foobar2000_SDK\foobar2000\ATLHelpers;$(ProjectDir)lib\foobar2000_SDK\libPPUI;$(ProjectDir)lib\foobar2000_SDK\pfc;$(ProjectDir)lib\sonic_repo;$(ProjectDir)lib\speedy_repo;$(ProjectDir)lib\kissfft;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -141,7 +141,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)lib\foobar2000_SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\helpers;$(ProjectDir)lib\foobar2000_SDK\foobar2000\ATLHelpers;$(ProjectDir)lib\foobar2000_SDK\libPPUI;$(ProjectDir)lib\foobar2000_SDK\pfc;$(ProjectDir)lib\sonic_repo;$(ProjectDir)lib\speedy_repo;$(ProjectDir)lib\kissfft;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -161,7 +161,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)lib\foobar2000_SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\SDK;$(ProjectDir)lib\foobar2000_SDK\foobar2000\helpers;$(ProjectDir)lib\foobar2000_SDK\foobar2000\ATLHelpers;$(ProjectDir)lib\foobar2000_SDK\libPPUI;$(ProjectDir)lib\foobar2000_SDK\pfc;$(ProjectDir)lib\sonic_repo;$(ProjectDir)lib\speedy_repo;$(ProjectDir)lib\kissfft;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
